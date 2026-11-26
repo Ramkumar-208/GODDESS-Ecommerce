@@ -1,36 +1,196 @@
-# GODDESS Storefront (local demo)
+# GODDESS — Fashion E-Commerce Web Application
 
-Flask + SQLite fashion storefront with the existing 9-category catalogue, product galleries, customer accounts, cart, wishlist, coupon checkout, order history and admin dashboard. This update adds customer profile/address management, a separate admin sign-in, one-time first-admin setup, and clearly labelled simulated online payments.
+A full-stack fashion e-commerce web application built using **Python, Flask, SQLite, HTML, CSS, and JavaScript**.
 
-## Run on Windows
-1. Extract the ZIP.
-2. Open the inner `GODDESS_STORE` folder in VS Code (the folder containing `app.py`).
-3. Double-click `run.bat`, or run `cmd /c run.bat` from that folder's VS Code terminal.
-4. Open http://127.0.0.1:5000
+GODDESS provides a fashion storefront with product browsing, customer accounts, shopping cart, wishlist, coupon-based checkout, order management, and a separate administrator dashboard.
 
-## First administrator setup
-1. While the app is running on this computer, open http://127.0.0.1:5000/admin/setup
-2. Enter the administrator name, email, and a unique password (minimum 10 characters).
-3. After the account is created, the one-time setup page closes and redirects to the admin login.
-4. Sign in at http://127.0.0.1:5000/admin/login
+**GitHub Repository:** https://github.com/Ramkumar-208/GODDESS-Ecommerce
 
-The first-admin setup page is restricted to local requests and becomes unavailable after the first admin account is created. Customer registration cannot create administrator accounts. Admin passwords are stored as password hashes.
+---
 
-## Customer features added
-- Login page includes a separate **Login as Admin** link.
-- Homepage shows **SIGN IN** while logged out and **MY ACCOUNT** after customer login.
-- `/account` allows customers to update their name and primary contact number, add/edit/delete multiple saved delivery addresses, set a default address, and store a separate phone number for every address.
-- Checkout supports selecting a saved address or entering a new address and choosing Cash on Delivery, Google Pay, Paytm, or PhonePe.
-- Online payment choices are simulations only. The customer must explicitly select the demo-success confirmation. No real UPI payment is initiated or collected.
+## 1. Key Features
 
-## Demo coupons
-- `WELCOME10` — 10% off, minimum ₹1,000
-- `GODDESS15` — 15% off, minimum ₹2,500
-- `FIRST500` — ₹500 off, minimum ₹3,000
+### Customer Features
+- Customer registration, login, and authentication.
+- Browse products across 9 categories.
+- Product galleries and product details.
+- Shopping cart and wishlist management.
+- Coupon-based discounts.
+- Customer profile management.
+- Multiple saved delivery addresses.
+- Separate phone number for each delivery address.
+- Order placement and order history.
+- Selection of saved delivery addresses during checkout.
 
-The included catalogue contains 50 products across nine categories. Each product starts with 5 units of stock. `_01` is selected as the main product image when available.
+### Checkout and Payments
+- Cash on Delivery (COD).
+- Google Pay, Paytm, and PhonePe demo payment options.
+- Explicit confirmation for simulated online payment success.
+- Payment method recorded with the order.
 
-Database file `goddess.db` is created automatically on first run. Existing product, customer, order and wishlist records are retained during schema upgrades. The old hardcoded sample admin account is removed so the owner can create a private administrator account through the one-time setup page.
+**Payment Disclaimer:** Online payments are simulations only. No real UPI transaction or payment collection takes place.
 
-## Important before public deployment
-This is a local demonstration application. Before accepting real orders, set a strong random `GODDESS_SECRET` environment variable, deploy behind HTTPS, add CSRF protection and rate limiting, configure backups/privacy/legal pages, and integrate a verified payment gateway. The demo payment simulation is not a real payment processor.
+### Administrator Features
+- Separate administrator login.
+- One-time first-administrator registration.
+- Admin dashboard.
+- Product, order, and store management capabilities.
+
+---
+
+## 2. Technology Stack
+
+| Component | Technology |
+|---|---|
+| Backend | Python, Flask |
+| Database | SQLite |
+| Frontend | HTML, CSS, JavaScript |
+| Product Catalogue | JSON |
+| Development Environment | Visual Studio Code |
+| Version Control | Git and GitHub |
+
+---
+
+## 3. Project Structure
+
+```text
+GODDESS_STORE/
+│
+├── app.py
+├── products.json
+├── requirements.txt
+├── run.bat
+├── README.md
+├── .gitignore
+│
+├── static/
+│   ├── css/
+│   ├── js/
+│   └── images/
+│
+└── templates/
+    ├── admin_setup.html
+    ├── auth.html
+    ├── base.html
+    ├── cart.html
+    ├── checkout.html
+    ├── home.html
+    ├── product.html
+    ├── shop.html
+    └── ...
+```
+
+The SQLite database (`goddess.db`) is generated automatically when the application runs for the first time.
+
+---
+
+## 4. Installation and Setup
+
+### Requirements
+- Windows operating system
+- Python installed
+- Git (optional, for cloning the repository)
+
+### Option A — Run from the project folder
+
+1. Download or clone the repository.
+2. Open the inner `GODDESS_STORE` folder in Visual Studio Code.
+3. Run `run.bat` by double-clicking it, or execute:
+
+```powershell
+cmd /c run.bat
+```
+
+4. Open the application in your browser:
+
+http://127.0.0.1:5000
+
+### Option B — Clone using Git
+
+```bash
+git clone https://github.com/Ramkumar-208/GODDESS-Ecommerce.git
+cd GODDESS-Ecommerce
+```
+
+Open the project folder containing `app.py` in Visual Studio Code and run:
+
+```powershell
+cmd /c run.bat
+```
+
+---
+
+## 5. First Administrator Setup
+
+The application uses a one-time administrator registration process.
+
+1. Start the application.
+2. Open:
+
+http://127.0.0.1:5000/admin/setup
+
+3. Enter the administrator name, email address, and a unique password.
+4. The password must contain at least 10 characters.
+5. After registration, the setup page becomes unavailable.
+6. Access the administrator login page:
+
+http://127.0.0.1:5000/admin/login
+
+The first-admin setup page is restricted to local requests. Customer registration cannot create administrator accounts. Administrator passwords are stored as password hashes.
+
+---
+
+## 6. Demo Coupons
+
+| Coupon Code | Discount | Minimum Order |
+|---|---:|---:|
+| WELCOME10 | 10% | ₹1,000 |
+| GODDESS15 | 15% | ₹2,500 |
+| FIRST500 | ₹500 | ₹3,000 |
+
+---
+
+## 7. Product Catalogue
+
+- 50 products included.
+- 9 product categories.
+- Each product starts with 5 units of stock.
+- `_01` is selected as the main product image when available.
+
+---
+
+## 8. Database
+
+The application uses SQLite for persistent data storage.
+
+- Database file: `goddess.db`
+- Automatically created on the first run.
+- Existing product, customer, order, and wishlist records are retained during schema upgrades.
+
+The database is excluded from the Git repository to prevent customer and application data from being published.
+
+---
+
+## 9. Security and Deployment Limitations
+
+This application is intended as a local demonstration project.
+
+Before production deployment, the following improvements are required:
+
+- Configure a strong, randomly generated `GODDESS_SECRET` environment variable.
+- Deploy using HTTPS.
+- Implement CSRF protection.
+- Add rate limiting and additional authentication safeguards.
+- Configure database backups.
+- Add appropriate privacy policy and legal pages.
+- Integrate a verified payment gateway for real transactions.
+
+**Important:** The included online payment options are demonstration simulations and are not connected to a real payment processor.
+
+---
+
+## 10. Project Status
+
+The application has been run and manually tested by the developer in a local environment.
+
+This repository contains the application source code and the setup instructions required to run the project locally.
